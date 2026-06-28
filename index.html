@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MustafoCars | Премиум автосалон в Узгене</title>
+    <meta name="description" content="Купить премиальные автомобили в Узгене. Надежный автосалон MustafoCars.">
+    <meta property="og:title" content="MustafoCars | Премиум автосалон">
+    <meta property="og:description" content="Широкий выбор автомобилей в Ошской области.">
+    <meta property="og:type" content="website">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: rgba(22, 30, 49, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(234, 179, 8, 0.3);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 30%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s infinite;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <div id="preloader" class="fixed inset-0 z-50 flex items-center justify-center bg-[#05070c] transition-opacity duration-700">
+        <div class="relative flex flex-col items-center">
+            <div class="w-16 h-16 border-4 border-yellow-500/20 border-t-yellow-500 rounded-full animate-spin mb-4"></div>
+            <span class="text-xl font-bold tracking-wider text-white">MUSTAFO<span class="text-yellow-500">CARS</span></span>
+        </div>
+    </div>
+
+    <a href="https://wa.me/996556006600" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center btn-glow">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <nav class="fixed top-0 left-0 right-0 z-40 glass border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-extrabold tracking-wider text-white">
+                MUSTAFO<span class="text-yellow-500 text-gradient accent-gradient bg-clip-text">CARS</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" data-i18n="navAbout" class="text-sm font-medium text-gray-300 hover:text-yellow-500 transition-colors">О нас</a>
+                <a href="#catalog" data-i18n="navCatalog" class="text-sm font-medium text-gray-300 hover:text-yellow-500 transition-colors">Каталог</a>
+                <a href="#benefits" data-i18n="navBenefits" class="text-sm font-medium text-gray-300 hover:text-yellow-500 transition-colors">Преимущества</a>
+                <a href="#contact" data-i18n="navContact" class="text-sm font-medium text-gray-300 hover:text-yellow-500 transition-colors">Контакты</a>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <div class="relative inline-block text-left">
+                    <select id="langSelector" class="bg-slate-900 text-white text-xs font-semibold rounded-lg border border-white/10 px-3 py-2 cursor-pointer focus:outline-none focus:border-yellow-500 appearance-none pr-8">
+                        <option value="ru">🇷🇺 RU</option>
+                        <option value="kg">🇰🇬 KG</option>
+                        <option value="uz">🇺🇿 UZ</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-gray-400 text-xs">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <a href="tel:+996556006600" class="accent-gradient btn-glow text-slate-950 font-bold text-xs px-5 py-2.5 rounded-lg transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-phone-alt"></i> +996 556 006 600
+                </a>
+            </div>
+
+            <div class="md:hidden flex items-center space-x-4">
+                <select id="langSelectorMobile" class="bg-slate-900 text-white text-xs font-semibold rounded-lg border border-white/10 px-2 py-1.5 cursor-pointer focus:outline-none">
+                    <option value="ru">RU</option>
+                    <option value="kg">KG</option>
+                    <option value="uz">UZ</option>
+                </select>
+                <button id="mobileMenuBtn" class="text-white focus:outline-none text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden absolute top-20 left-0 w-full bg-[#0b0f19] border-b border-white/10 px-6 py-6 flex flex-col space-y-4">
+            <a href="#about" data-i18n="navAbout" class="text-lg text-gray-300 mobile-link">О нас</a>
+            <a href="#catalog" data-i18n="navCatalog" class="text-lg text-gray-300 mobile-link">Каталог</a>
+            <a href="#benefits" data-i18n="navBenefits" class="text-lg text-gray-300 mobile-link">Преимущества</a>
+            <a href="#contact" data-i18n="navContact" class="text-lg text-gray-300 mobile-link">Контакты</a>
+            <a href="tel:+996556006600" class="accent-gradient text-center text-slate-950 font-bold py-3 rounded-lg block"><i class="fas fa-phone-alt mr-2"></i>+996 556 006 600</a>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=2000&q=80" alt="Luxury Car Background" class="w-full h-full object-cover scale-105 filter brightness-[0.35]">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center px-4 mt-12">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.4em] text-yellow-500 mb-4 opacity-90 animate-fade-in" data-i18n="heroSubtitle">Элитные автомобили в Кыргызстане</span>
+            <h1 class="text-5xl md:text-8xl font-black tracking-tight mb-6 text-gradient" id="heroTitle">MUSTAFO CARS</h1>
+            <p class="text-lg md:text-2xl text-gray-300 font-light max-w-2xl mx-auto mb-10" data-i18n="heroSlogan">Ваше путешествие начинается здесь</p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#catalog" data-i18n="btnViewCars" class="w-full sm:w-auto accent-gradient btn-glow text-slate-950 font-bold px-8 py-4 rounded-xl transition-all duration-300 text-center">Смотреть авто</a>
+                <a href="#contact" data-i18n="btnContactUs" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/20 font-semibold px-8 py-4 rounded-xl transition-all duration-300 text-center">Связаться с нами</a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-yellow-500/10 rounded-full blur-[120px] animate-pulse-slow pointer-events-none"></div>
+        <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] animate-pulse-slow pointer-events-none"></div>
+    </section>
+
+    <section id="about" class="py-24 relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-yellow-500 uppercase block mb-2" data-i18n="aboutLabel">О компании</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-gradient" data-i18n="aboutTitle">Премиальный сервис для ценителей комфорта</h2>
+                <p class="text-gray-400 leading-relaxed mb-6" data-i18n="aboutDesc">
+                    Мы — MustafoCars, надежный автосалон в городе Узген, предлагающий качественные новые и подержанные автомобили с прозрачным ценообразованием и быстрым оформлением документов. Наша миссия — предоставить безупречный опыт покупки.
+                </p>
+                <div class="p-4 rounded-xl border border-white/5 bg-white/[0.02] flex items-start gap-4">
+                    <div class="text-yellow-500 mt-1"><i class="fas fa-map-marker-alt text-xl"></i></div>
+                    <div>
+                        <h4 class="font-semibold text-white" data-i18n="addressTitle">Наш адрес</h4>
+                        <p class="text-sm text-gray-400 mt-1">ул. С. Рахимов, г. Узген, Ошская область, Кыргызская Республика</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6">
+                <div class="glass-card p-8 rounded-2xl text-center">
+                    <div class="text-4xl md:text-5xl font-black text-yellow-500 mb-2">1,200+</div>
+                    <div class="text-xs uppercase font-semibold text-gray-400 tracking-wider" data-i18n="counterCars">Машин Продано</div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl text-center">
+                    <div class="text-4xl md:text-5xl font-black text-white mb-2">99%</div>
+                    <div class="text-xs uppercase font-semibold text-gray-400 tracking-wider" data-i18n="counterClients">Довольных Клиентов</div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl text-center">
+                    <div class="text-4xl md:text-5xl font-black text-white mb-2">8+</div>
+                    <div class="text-xs uppercase font-semibold text-gray-400 tracking-wider" data-i18n="counterYears">Лет на рынке</div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl text-center">
+                    <div class="text-4xl md:text-5xl font-black text-yellow-500 mb-2">24/7</div>
+                    <div class="text-xs uppercase font-semibold text-gray-400 tracking-wider" data-i18n="counterSupport">Поддержка</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog" class="py-24 bg-gradient-to-b from-transparent via-slate-900/40 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-yellow-500 uppercase block mb-2" data-i18n="catalogLabel">Наш автопарк</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-gradient" data-i18n="catalogTitle">Выберите свой автомобиль</h2>
+                </div>
+                
+                <div class="flex flex-wrap gap-3 items-center">
+                    <select id="filterBrand" class="bg-slate-900/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm font-medium focus:outline-none focus:border-yellow-500 text-white cursor-pointer">
+                        <option value="all" data-i18n="filterAllBrands">Все марки</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Mercedes-Benz">Mercedes-Benz</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Lexus">Lexus</option>
+                    </select>
+                    <select id="filterYear" class="bg-slate-900/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm font-medium focus:outline-none focus:border-yellow-500 text-white cursor-pointer">
+                        <option value="all" data-i18n="filterAllYears">Все годы</option>
+                        <option value="2022">2022+</option>
+                        <option value="2020">2020+</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="carsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="text-xs font-bold tracking-widest text-yellow-500 uppercase block mb-2" data-i18n="benefitsLabel">Почему мы?</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-gradient" data-i18n="benefitsTitle">Преимущества работы с нами</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-xl accent-gradient flex items-center justify-center text-slate-950 text-xl font-bold mb-5 shadow-lg shadow-yellow-500/10">
+                    <i class="fas fa-car-side"></i>
+                </div>
+                <h4 class="font-bold mb-2 text-white" data-i18n="b1Title">Широкий выбор</h4>
+                <p class="text-xs text-gray-400" data-i18n="b1Desc">Автомобили разных классов под любые потребности.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-yellow-500 text-xl font-bold mb-5">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h4 class="font-bold mb-2 text-white" data-i18n="b2Title">Доступные цены</h4>
+                <p class="text-xs text-gray-400" data-i18n="b2Desc">Выгодные прайсы и гибкая система скидок.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-yellow-500 text-xl font-bold mb-5">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <h4 class="font-bold mb-2 text-white" data-i18n="b3Title">Техосмотр пред продажей</h4>
+                <p class="text-xs text-gray-400" data-i18n="b3Desc">Все узлы проходят комплексную проверку.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-yellow-500 text-xl font-bold mb-5">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <h4 class="font-bold mb-2 text-white" data-i18n="b4Title">Быстрое оформление</h4>
+                <p class="text-xs text-gray-400" data-i18n="b4Desc">Полный пакет документов за минимальное время.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-xl accent-gradient flex items-center justify-center text-slate-950 text-xl font-bold mb-5 shadow-lg shadow-yellow-500/10">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4 class="font-bold mb-2 text-white" data-i18n="b5Title">Надежные сделки</h4>
+                <p class="text-xs text-gray-400" data-i18n="b5Desc">100% юридическая чистота каждого автомобиля.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card p-8 md:p-12 rounded-3xl relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-48 h-48 bg-yellow-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="text-center mb-8 relative z-10">
+                <h3 class="text-2xl md:text-4xl font-extrabold text-white mb-2" data-i18n="formTitle">Подберите автомобиль мечты</h3>
+                <p class="text-sm text-gray-400" data-i18n="formSubtitle">Заполните анкету, и эксперт свяжется с готовыми вариантами</p>
+            </div>
+
+            <form id="leadForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 relative z-10">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 tracking-wider mb-2" data-i18n="formBudget">Бюджет</label>
+                    <select class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-yellow-500 text-white cursor-pointer">
+                        <option value="1">$10,000 - $20,000</option>
+                        <option value="2">$20,000 - $40,000</option>
+                        <option value="3">$40,000 - $70,000</option>
+                        <option value="4">$70,000+</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 tracking-wider mb-2" data-i18n="formType">Тип Кузова</label>
+                    <select class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-yellow-500 text-white cursor-pointer">
+                        <option value="sedan" data-i18n="typeSedan">Седан</option>
+                        <option value="suv" data-i18n="typeSuv">Внедорожник / SUV</option>
+                        <option value="sport" data-i18n="typeSport">Спорткар</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 tracking-wider mb-2" data-i18n="formYear">Предпочтительный год</label>
+                    <select class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-yellow-500 text-white cursor-pointer">
+                        <option value="2024">2024+</option>
+                        <option value="2022">2022+</option>
+                        <option value="2020">2020+</option>
+                    </select>
+                </div>
+                <div class="md:col-span-3 mt-4">
+                    <button type="submit" data-i18n="formBtn" class="w-full accent-gradient btn-glow text-slate-950 font-bold py-4 rounded-xl transition-all duration-300">Найти Мой Автомобиль</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-yellow-500 uppercase block mb-2" data-i18n="contactLabel">Контакты</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-gradient" data-i18n="contactTitle">Остались вопросы? Напишите нам</h2>
+                <p class="text-gray-400 mb-8" data-i18n="contactDesc">Мы всегда на связи, чтобы помочь вам сделать правильный выбор. Посетите наш шоурум или свяжитесь с нами удобным способом.</p>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-yellow-500"><i class="fas fa-phone-alt"></i></div>
+                        <a href="tel:+996556006600" class="text-lg font-semibold text-white hover:text-yellow-500 transition-colors">+996 556 006 600</a>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-yellow-500"><i class="fas fa-map-marker-alt"></i></div>
+                        <span class="text-sm text-gray-300">ул. С. Рахимов, г. Узген, Ошская область, КР</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://wa.me/996556006600" target="_blank" rel="noopener noreferrer" class="bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] border border-[#25D366]/20 px-6 py-3 rounded-xl font-medium flex items-center gap-2 transition-all duration-300">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="https://t.me/996556006600" target="_blank" rel="noopener noreferrer" class="bg-[#26A5E4]/10 hover:bg-[#26A5E4]/20 text-[#26A5E4] border border-[#26A5E4]/20 px-6 py-3 rounded-xl font-medium flex items-center gap-2 transition-all duration-300">
+                        <i class="fab fa-telegram-plane"></i> Telegram
+                    </a>
+                    <a href="#" class="bg-white/5 hover:bg-white/10 text-white border border-white/10 px-4 py-3 rounded-xl flex items-center justify-center transition-all duration-300">
+                        <i class="fab fa-instagram text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="h-80 lg:h-auto rounded-3xl overflow-hidden glass border border-white/10 relative">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3032.53123456789!2d73.3000!3d40.7667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ2JzAwLjAiTiA3M8KwMTgnMDAuMCJF!5e0!3m2!1sru!2skg!4v1625000000000!5m2!1sru!2skg" class="w-full h-full border-0 opacity-70 grayscale contrast-125" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 bg-[#070a10] border-t border-white/5 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>&copy; 2026 MustafoCars. All rights reserved.</div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language Dictionary System
+        const translations = {
+            ru: {
+                navAbout: "О нас", navCatalog: "Каталог", navBenefits: "Преимущества", navContact: "Контакты",
+                heroSubtitle: "Элитные автомобили в Кыргызстане", heroTitle: "MUSTAFO CARS", heroSlogan: "Ваше путешествие начинается здесь",
+                btnViewCars: "Смотреть авто", btnContactUs: "Связаться с нами",
+                aboutLabel: "О компании", aboutTitle: "Премиальный сервис для ценителей комфорта",
+                aboutDesc: "Мы — MustafoCars, надежный автосалон в городе Узген, предлагающий качественные новые и подержанные автомобили с прозрачным ценообразованием и быстрым оформлением документов. Наша миссия — предоставить безупречный опыт покупки.",
+                addressTitle: "Наш адрес", counterCars: "Машин Продано", counterClients: "Довольных Клиентов", counterYears: "Лет на рынке", counterSupport: "Поддержка",
+                catalogLabel: "Наш автопарк", catalogTitle: "Выберите свой автомобиль", filterAllBrands: "Все марки", filterAllYears: "Все годы",
+                benefitsLabel: "Почему мы?", benefitsTitle: "Преимущества работы с нами",
+                b1Title: "Широкий выбор", b1Desc: "Автомобили разных классов под любые потребности.",
+                b2Title: "Доступные цены", b2Desc: "Выгодные прайсы и гибкая система скидок.",
+                b3Title: "Техосмотр", b3Desc: "Все узлы проходят комплексную проверку.",
+                b4Title: "Быстрое оформление", b4Desc: "Полный пакет документов за минимальное время.",
+                b5Title: "Надежные сделки", b5Desc: "100% юридическая чистота каждого автомобиля.",
+                formTitle: "Подберите автомобиль мечты", formSubtitle: "Заполните анкету, и эксперт свяжется с готовыми вариантами",
+                formBudget: "Бюджет", formType: "Тип Кузова", typeSedan: "Седан", typeSuv: "Внедорожник", typeSport: "Спорткар",
+                formYear: "Предпочтительный год", formBtn: "Найти Мой Автомобиль", btnMoreDetails: "Подробнее",
+                contactLabel: "Контакты", contactTitle: "Остались вопросы? Напишите нам", contactDesc: "Мы всегда на связи, чтобы помочь вам сделать правильный выбор. Посетите наш шоурум или свяжитесь с нами удобным способом."
+            },
+            kg: {
+                navAbout: "Биз жөнүндө", navCatalog: "Каталог", navBenefits: "Артыкчылыктар", navContact: "Байланыш",
+                heroSubtitle: "Кыргызстандагы элиталык унаалар", heroTitle: "MUSTAFO CARS", heroSlogan: "Сиздин саякатыңыз ушул жерден башталат",
+                btnViewCars: "Унааларды көрүү", btnContactUs: "Байланышуу",
+                aboutLabel: "Компания жөнүндө", aboutTitle: "Ыңгайлуулукту баалагандар үчүн премиум сервис",
+                aboutDesc: "Биз Өзгөн шаарындагы ишенимдүү MustafoCars автосалонубуз. Биз так баа жана тез документтештирүү менен сапаттуу жаңы жана колдонулган унааларды сунуштайбыз.",
+                addressTitle: "Биздин дарек", counterCars: "Унаа Сатылды", counterClients: "Канааттанган Кардарлар", counterYears: "Рыноктогу жылдар", counterSupport: "Колдоо кызматы",
+                catalogLabel: "Биздин автопарк", catalogTitle: "Унааңызды тандаңыз", filterAllBrands: "Бардык маркалар", filterAllYears: "Бардык жылдар",
+                benefitsLabel: "Эмне үчүн биз?", benefitsTitle: "Биз менен иштөөнүн артыкчылыктары",
+                b1Title: "Кенен тандоо", b1Desc: "Ар кандай муктаждыктар үчүн ар кандай класстагы унаалар.",
+                b2Title: "Жеткиликтүү баалар", b2Desc: "Ыңгайлуу баалар жана арзандатуулардын ийкемдүү тутуму.",
+                b3Title: "Техникалык кароо", b3Desc: "Бардык түйүндөр комплекстүү текшерүүдөн өтөт.",
+                b4Title: "Тез тариздөө", b4Desc: "Минималдуу убакытта документтердин толук пакети.",
+                b5Title: "Ишенимдүү келишимдер", b5Desc: "Ар бир унаанын 100% юридикалык тазалыгы.",
+                formTitle: "Кыялыңыздагы унааны табыңыз", formSubtitle: "Анкетаны толтуруңуз, адис даяр варианттар менен байланышат",
+                formBudget: "Бюджет", formType: "Кузов түрү", typeSedan: "Седан", typeSuv: "Жол тандабас", typeSport: "Спорткар",
+                formYear: "Тандалган жыл", formBtn: "Унаамды табуу", btnMoreDetails: "Кененирээк",
+                contactLabel: "Байланыш", contactTitle: "Суроолоруңуз калдыбы? Бизге жазыңыз", contactDesc: "Биз туура тандоо жасоого жардам берүү үчүн ар дайым байланыштабыз. Биздин шоурумга келиңиз же ыңгайлуу жол менен байланышыңыз."
+            },
+            uz: {
+                navAbout: "Biz haqimizda", navCatalog: "Katalog", navBenefits: "Afzalliklar", navContact: "Aloqa",
+                heroSubtitle: "Qirg'izistondagi elita avtomobillari", heroTitle: "MUSTAFO CARS", heroSlogan: "Sizning sayohatingiz shu yerdan boshlanadi",
+                btnViewCars: "Avtolarni ko'rish", btnContactUs: "Aloqa",
+                aboutLabel: "Kompaniya haqida", aboutTitle: "Konfor ixlosmandlari uchun premium servis",
+                aboutDesc: "Biz O'zgan shahridagi ishonchli MustafoCars avtosalonimiz. Biz shaffof narxlar va tezkor hujjatlashtirish bilan sifatli yangi va ishlatilgan avtomobillarni taklif etamiz.",
+                addressTitle: "Bizning manzil", counterCars: "Sotilgan avtolar", counterClients: "Mamnun mijozlar", counterYears: "Avtosalonda yillar", counterSupport: "Qo'llab-quvvatlash",
+                catalogLabel: "Bizning avtopark", catalogTitle: "Avtomajmuangizni tanlang", filterAllBrands: "Barcha markalar", filterAllYears: "Barcha yillar",
+                benefitsLabel: "Nega biz?", benefitsTitle: "Biz bilan ishlashning afzalliklari",
+                b1Title: "Keng tanlov", b1Desc: "Har qanday ehtiyoj uchun turli toifadagi avtomobillar.",
+                b2Title: "Hamyonbop narxlar", b2Desc: "Qulay narxlar va moslashuvchan chegirmalar tizimi.",
+                b3Title: "Texnik ko'rik", b3Desc: "Barcha qismlar har tomonlama tekshiriladi.",
+                b4Title: "Tezkor rasmiylashtirish", b4Desc: "Minimal vaqt ichida to'liq hujjatlar to'plami.",
+                b5Title: "Ishonchli bitimlar", b5Desc: "Har bir avtomobilning 100% yuridik tozaligi.",
+                formTitle: "Orzungizdagi avtomobilni toping", formSubtitle: "Anketani to'ldiring, mutaxassis tayyor variantlar bilan bog'lanadi",
+                formBudget: "Budjet", formType: "Kuzov turi", typeSedan: "Sedan", typeSuv: "Yo'ltanlamas", typeSport: "Sportkar",
+                formYear: "Afzal ko'rilgan yil", formBtn: "Avtomobilni topish", btnMoreDetails: "Batafsil",
+                contactLabel: "Aloqa", contactTitle: "Savollaringiz bormi? Bizga yozing", contactDesc: "Biz to'g'ri tanlov qilishingizga yordam berish uchun doimo aloqadamiz. Shourumimizga tashrif buyuring yoki biz bilan bog'laning."
+            }
+        };
+
+        // Vehicles Static Datastore
+        const carData = [
+            { id: 1, brand: "Toyota", name: "Toyota Camry 70", price: "$26,500", year: 2021, image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, brand: "Mercedes-Benz", name: "Mercedes-Benz E-Class", price: "$48,000", year: 2022, image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, brand: "BMW", name: "BMW X5 M-Sport", price: "$65,000", year: 2023, image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, brand: "Lexus", name: "Lexus RX 350", price: "$54,500", year: 2022, image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80" },
+        ];
+
+        let currentLang = "ru";
+
+        // Performance Optimization: Kill Preloader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('preloader');
+            loader.classList.add('opacity-0');
+            setTimeout(() => loader.remove(), 700);
+            renderCatalog();
+        });
+
+        // Mobile Nav Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Render Catalog Grid View logic
+        const carsGrid = document.getElementById('carsGrid');
+        const filterBrand = document.getElementById('filterBrand');
+        const filterYear = document.getElementById('filterYear');
+
+        function renderCatalog() {
+            const brandVal = filterBrand.value;
+            const yearVal = filterYear.value;
+
+            const filtered = carData.filter(car => {
+                const matchesBrand = (brandVal === 'all' || car.brand === brandVal);
+                const matchesYear = (yearVal === 'all' || car.year >= parseInt(yearVal));
+                return matchesBrand && matchesYear;
+            });
+
+            carsGrid.innerHTML = "";
+            filtered.forEach(car => {
+                const card = document.createElement('div');
+                card.className = "glass-card rounded-2xl overflow-hidden flex flex-col group";
+                card.innerHTML = `
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-slate-950/80 text-yellow-500 font-bold text-xs px-2.5 py-1 rounded-md backdrop-blur-sm">${car.year}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg text-white mb-1">${car.name}</h3>
+                            <div class="text-xl font-black text-yellow-500 mb-4">${car.price}</div>
+                        </div>
+                        <button class="w-full bg-white/5 group-hover:bg-yellow-500 group-hover:text-slate-950 text-white font-semibold text-xs py-3 rounded-xl transition-all duration-300" data-i18n="btnMoreDetails">
+                            ${translations[currentLang].btnMoreDetails || 'Подробнее'}
+                        </button>
+                    </div>
+                `;
+                carsGrid.appendChild(card);
+            });
+        }
+
+        // Event Filters listeners
+        filterBrand.addEventListener('change', renderCatalog);
+        filterYear.addEventListener('change', renderCatalog);
+
+        // Language Translation Processor Engine
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            // Sync both select pickers UI elements
+            document.getElementById('langSelector').value = lang;
+            document.getElementById('langSelectorMobile').value = lang;
+            renderCatalog();
+        }
+
+        document.getElementById('langSelector').addEventListener('change', (e) => setLanguage(e.target.value));
+        document.getElementById('langSelectorMobile').addEventListener('change', (e) => setLanguage(e.target.value));
+
+        // Form Lead capture event submission
+        document.getElementById('leadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Заявка успешно отправлена! Менеджер свяжется с вами.");
+        });
+    </script>
+</body>
+</html>
